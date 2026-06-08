@@ -17,13 +17,17 @@ function App() {
     console.log("App Mounted");
   }, []);
 
+  function removeFromCart(indexToRemove) {
+    setCart(cart.filter((_, index) => index !== indexToRemove));
+  }
+
   return (
     <Router>
       <Navbar />
 
       <Routes>
         <Route path="/" element={<Home addToCart={addToCart} />} />
-        <Route path="/cart" element={<Cart cart={cart} />} />
+        <Route path="/cart" element={<Cart cart={cart} removeFromCart={removeFromCart} />} />
         <Route path="/checkout" element={<Checkout cart={cart} />} /> 
       </Routes>
     </Router>

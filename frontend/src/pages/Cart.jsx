@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function Cart({ cart }) {
+function Cart({ cart, removeFromCart }) {
   return (
     <div style={{ textAlign: "center" }}>
       <h1>Cart</h1>
@@ -10,15 +10,23 @@ function Cart({ cart }) {
       ) : (
         <>
           {cart.map((item, index) => (
-            <p
+            <div
               key={index}
               style={{
                 borderBottom: "1px solid #ccc",
                 padding: "10px"
               }}
             >
-              {item.name} - ₹{item.price}
-            </p>
+              {item.name} - {item.price}
+              <button 
+                style={{
+                  marginLeft: "10px",
+                  padding: "5px",}}
+                onClick={() => removeFromCart(index)}
+                >
+                Remove
+                </button>
+            </div>
           ))}
 
           <Link to="/checkout">
